@@ -177,6 +177,9 @@ haproxy:
         - param_matomo_module_loginoidc  urlp(module)  LoginOIDC
         - param_matomo_action_signin     urlp(action)  signin
 
+        - referer_opensuse         req.hdr(Referer) -m reg ^https://[^/]+\.opensuse\.org/
+        - referer_legacy_auth      req.hdr(Referer) -m end /ICSLogin/auth-up
+
       default_backend: redirect_www_o_o
       use_backends:
         {#- host_ ACLs to enable POW challenge protection for, excluding paths commonly needed by legitimate scripts #}
