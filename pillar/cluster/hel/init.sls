@@ -24,17 +24,13 @@ haproxy:
         {{ bind(bind_v6, 443, 'v6only tfo alpn h2,http/1.1 npn h2,http/1.1 ssl crt /etc/ssl/services/') }}
       acls:
         - host_idm         hdr(host)    idm.infra.opensuse.org
-        - host_idm_ext_dev hdr(host)    idm-ext-dev.infra.opensuse.org
         - host_netbox      hdr(host)    netbox.infra.opensuse.org
-        - host_sample-app-dev hdr(host) sample-app-dev.infra.opensuse.org
       use_backends:
         - kanidm           if host_idm
-        - kanidm-ext-dev   if host_idm_ext_dev
         - netbox           if host_netbox
-        - sample-app       if host_sample-app-dev
 
   backends:
-    {%- for suffix in ['', '-ext-dev'] %}
+    {%- for suffix in [''] %}
     kanidm{{ suffix }}:
       balance: source
       hashtype: consistent
@@ -62,13 +58,6 @@ haproxy:
                   extra_extra='ssl verify required ca-file ' ~ heroes_ca,
                   sni=True,
                 ) }}
-
-    sample-app:
-      mode: http
-      {{ options('httpchk') }}
-      {{ httpcheck('sample-app-dev.infra.opensuse.org', 200, '/') }}
-      {{ server('sample-app', 'sample-app.infra.opensuse.org', 8080) }}
-
 
   listens:
     {{ metrics(bind_v6_standalone) }}
