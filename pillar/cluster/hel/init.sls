@@ -38,13 +38,14 @@ haproxy:
       options:
         - forwardfor
         - httpchk
-      {{ httpcheck('idm' ~ suffix ~ '.infra.opensuse.org', 200, '/status', tls=True) }}
+      {{ httpcheck('idm' ~ suffix ~ '.infra.opensuse.org', 200, '/status', sni=True, tls=True) }}
       servers:
         {%- set s = 'kani' ~ suffix %}
         {%- for i in [1, 2] %}
         {{ server(s ~ i, s ~ i ~ '.infra.opensuse.org', 443,
                     extra_extra='ssl verify required ca-file ' ~ heroes_ca,
-                    header=False
+                    header=False,
+                    sni=True,
                   ) }}
         {%- endfor %}
     {%- endfor %}
