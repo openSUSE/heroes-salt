@@ -124,7 +124,7 @@ haproxy:
         - host_osc_collab   hdr(host)   -i osc-collab.opensuse.org
         - host_osc_collab   hdr(host)   -i osc-collab-test.opensuse.org
         - host_paste        hdr(host)   -i paste.opensuse.org
-        - host_paste        hdr(host)   -i paste-test.opensuse.org
+        - host_paste_test   hdr(host)   -i paste-test.opensuse.org
         - host_pmya         hdr(host)   -i pmya.opensuse.org
         - host_quiz         hdr(host)   -i quiz.opensuse.org
         - host_quiz         hdr_end(host) -i .quiz.opensuse.org
@@ -204,6 +204,7 @@ haproxy:
         - internal        if host_monitor path_grafana_login !internal_clients
         - internal        if host_beans path_matomo param_matomo_module_loginoidc param_matomo_action_signin !internal_clients
         - internal        if host_beans path_piwik param_matomo_module_loginoidc param_matomo_action_signin !internal_clients
+        - internal        if host_paste_test !internal_clients
         - suseid          if host_legacy_auth path_legacy_auth_callback
         - suseid          if host_legacy_auth path_legacy_auth_signout
         - suseid          if host_legacy_auth path_legacy_auth_start
@@ -241,7 +242,7 @@ haproxy:
         - obsreview       if host_obsreview
         - opi_proxy       if host_opi_proxy
         - osc_collab      if host_osc_collab
-        - paste           if host_paste
+        - paste           if host_paste || host_paste_test
         - pinot           if host_contribute
         - pinot           if host_counter
         - pinot           if host_pmya

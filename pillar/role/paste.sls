@@ -20,9 +20,10 @@ nginx:
     managed:
       paste.opensuse.org.conf:
         config:
+          {%- for suffix in ['', '-test'] %}
           - server:
-              - listen: '[::]:80 default_server'
-              - server_name: paste.opensuse.org
+              - listen: '[::]:80'
+              - server_name: paste{{ suffix }}.opensuse.org
               - root: /srv/www/paste-o-o/public
               - client_max_body_size: 20m
               - keepalive_timeout: 5
@@ -30,12 +31,13 @@ nginx:
               - location @paste:
                   - proxy_set_header: X-Forwarded-For $proxy_add_x_forwarded_for
                   - proxy_set_header: Host $http_host
-                  - proxy_pass: 'http://unix:/run/paste/puma'
+                  - proxy_pass: 'http://unix:/run/paste{{ suffix }}/puma'
               - error_page: 500 502 503 504 /50x.html
               - location = /50x.html:
                   - root: /srv/www/htdocs
               - access_log: /var/log/nginx/paste.access.log combined
               - error_log: /var/log/nginx/paste.error.log
+          {%- endfor %}
         enabled: True
 
 groups:
