@@ -38,7 +38,7 @@ haproxy:
       options:
         - forwardfor
         - httpchk
-      {{ httpcheck('idm' ~ suffix ~ '.infra.opensuse.org', 200, '/status', sni=True, tls=True) }}
+      {{ httpcheck('idm' ~ suffix ~ '.infra.opensuse.org', 200, '/status', tls=True) }}
       servers:
         {%- set s = 'kani' ~ suffix %}
         {%- for i in [1, 2] %}
