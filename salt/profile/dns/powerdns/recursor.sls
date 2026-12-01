@@ -21,6 +21,18 @@
 powerdns_recursor_packages:
   pkg.installed:
     - name: pdns-recursor
+    # TODO: update in distribution
+    - fromrepo: openSUSE:infrastructure
+
+# TODO: rewrite to new config style
+/etc/systemd/system/pdns-recursor.service.d/salt.conf:
+  file.managed:
+    - makedirs: true
+    - contents:
+        - {{ pillar['managed_by_salt'] | yaml_encode }}
+        - '[Service]'
+        - ExecStart=
+        - ExecStart=/usr/sbin/pdns_recursor --daemon=no --write-pid=no --disable-syslog --log-timestamp=no --enable-old-settings
 
 {#-
 note: replace this with file.serialize after Leap has a recent enough pdns-recursor to support YAML style configuration
@@ -60,3 +72,4 @@ powerdns_recursor_service:
       - pkg: powerdns_recursor_packages
     - watch:
       - file: powerdns_recursor_config
+      - file: /etc/systemd/system/pdns-recursor.service.d/salt.conf
