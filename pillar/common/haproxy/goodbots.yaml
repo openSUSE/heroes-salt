@@ -664,6 +664,10 @@
     - 91.163.92.88/32
     - 95.172.233.76/32
 
+- name: softwareheritage
+  remote_addresses:
+    - 128.93.166.0/26
+
 - name: zq1
   remote_addresses:
     - 2a01:4f8:221:b52:fcfd:ff:fe00:ec0c/128
