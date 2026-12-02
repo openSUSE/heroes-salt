@@ -61,6 +61,8 @@ haproxy_allowlists:
   file.absent:
     - name: /etc/haproxy/allowlists
 {%- endif %}
+    - require_in:
+      - service: haproxy.service
     - watch_in:
       - service: haproxy.service
 
