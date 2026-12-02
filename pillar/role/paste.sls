@@ -46,7 +46,7 @@ groups:
     members:
       - paste
 
-{{ redis('paste', False, 2) }}
+{{ redis(['paste', 'paste-test'], False, 2) }}
 
 zypper:
   repositories:
