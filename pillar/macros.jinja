@@ -47,8 +47,12 @@
   {%- endfor %}
 {%- endmacro %}
 
-{%- macro redis(instance, tcp=False, databases=1) -%}
+{%- macro redis(instances, tcp=False, databases=1) -%}
+  {%- if instances is string %}
+    {%- set instances = [instances] %}
+  {%- endif %}
 redis:
+  {%- for instance in instances %}
   {{ instance }}:
     acllog-max-len: 64
     databases: {{ databases }}
@@ -60,6 +64,7 @@ redis:
     {%- else %}
     port: 0
     {%- endif %}
+  {%- endfor %}
 {%- endmacro %}
 
 {%- macro smart(devices) -%}
