@@ -7,7 +7,7 @@ profile_dehydrated_packages:
         # Dehydrated in Leap 15.5 is too old (lacks instantiated services)
         # consider removing if 15.6 ships a more recent version
         - fromrepo: openSUSE:infrastructure
-      - python3-dns-lexicon
+      - python313-dns-lexicon
 
 {%- set instances = mypillar.get('instances', {}) %}
 {%- set instance_ns = namespace(targets=[], hookscripts=[], metricsfiles=[]) %}
