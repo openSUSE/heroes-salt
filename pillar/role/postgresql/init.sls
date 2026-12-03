@@ -33,8 +33,3 @@ zypper:
     postgresql-llvmjit: {}
     postgresql-contrib: {}
     postgresql-server: {}
-  repositories:
-    server_database_postgresql:
-      baseurl: https://$mirror_ext/repositories/server:/database:/postgresql/$releasever/
-      priority: 99
-      refresh: True
