@@ -992,6 +992,7 @@ set acl6_internet_github_web {
     $host6_pagure01,        # repository mirroring
     $host6_paste,           # software updates
     $host6_pinot,
+    $host6_riesling,        # access to openSUSE/wiki.git
     $host6_tsp,
     $net6_os-web,
   }
