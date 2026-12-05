@@ -674,6 +674,14 @@ set cloud6_idoo {
     }
 }
 
+set cloud6_suseid {
+    type ipv6_addr
+    flags interval
+    elements = {
+      2a07:de40:b250:5::3/128,
+    }
+}
+
 set cloud6_publicsuffix {
     type ipv6_addr
     flags interval
@@ -974,6 +982,20 @@ set acl6_internet_registry_suse {
   elements = {
     $host6_quiz,
   }
+}
+
+set acl6_internet_suseid {
+    type ipv6_addr
+    flags interval
+    elements = {
+        # for OIDC discovery:
+        $host6_calendar,
+        $host6_kudos-prod,
+        $host6_mailman3,
+        $host6_pagure01,
+        $host6_paste,
+        $host6_progressoo,
+    }
 }
 
 set acl6_internet_github_web {
