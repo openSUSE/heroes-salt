@@ -92,6 +92,8 @@ haproxy:
         - set-header:
           - X-USERNAME %[req.hdr(X-SUSE-Auth-CommunityUsername)] if host_legacy_auth { req.hdr(X-SUSE-Auth-CommunityUsername) -m found }
           - X-EMAIL %[req.hdr(X-SUSE-Auth-Email)] if host_legacy_auth { req.hdr(X-SUSE-Auth-Email) -m found }
+          - X-FIRSTNAME %[req.hdr(X-SUSE-Auth-FirstName)] if host_elections { req.hdr(X-SUSE-Auth-FirstName) -m found }
+          - X-LASTNAME  %[req.hdr(X-SUSE-Auth-LastName)]  if host_elections { req.hdr(X-SUSE-Auth-LastName)  -m found }
         - set-var-fmt(req.legacy_auth_return_url): >-
             "https://%[req.hdr(Host)]/"
             if host_legacy_auth path_legacy_auth
