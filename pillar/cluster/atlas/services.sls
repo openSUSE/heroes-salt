@@ -43,6 +43,7 @@ haproxy:
         - path_legacy_auth_callback path     /outpost.goauthentik.io/callback
         - path_legacy_auth_logout   path     /cmd/ICSLogout/
         - path_legacy_auth_logout   path     /users/ichain_sign_out
+        - path_legacy_auth_register path     /users/ichain_registration/ichain_sign_up
         - path_legacy_auth_signout  path     /forward-auth/opensuse/sign_out
         - path_legacy_auth_start    path     /forward-auth/opensuse/start
         - path_lnt_graph         path_end    /graph
@@ -303,6 +304,9 @@ haproxy:
         - code 301 prefix   https://de.opensuse.org                          if host_redirect_wiki_de
         - code 301 prefix   https://languages.opensuse.org                   if host_redirect_wiki_gone
         - code 301 location https://www.uyuni-project.org/pages/contact.html if host_lists_uyuni_project
+
+        # TODO: set real registration url
+        - code 307 location https://id.opensuse.org/migration/               if host_legacy_auth path_legacy_auth_register
 
     # services routed from login proxies
     http-login:
