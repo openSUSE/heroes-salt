@@ -54,6 +54,7 @@ haproxy:
         - path_openid            path_beg    -i /openid-ldap
         - path_openid            path_beg    -i /idp
         - path_piwik             path        /piwik/index.php
+        - path_rails             path        /rails
         - path_redmine_gantt     path        /issues/gantt
         - path_redmine_gantt     path_reg    ^/projects/.*/issues/gantt$
         - path_redmine_gantt_pdf path        /issues/gantt.pdf
@@ -101,6 +102,7 @@ haproxy:
         - host_forums       hdr(host)   -i forums.opensuse.org
         - host_gcc          hdr(host)   -i gcc.opensuse.org
         - host_get_o_o      hdr(host)   -i get.opensuse.org
+        - host_hackweek     hdr(host)   -i hackweek.opensuse.org
         - host_ip           hdr(host)   ip.opensuse.org
         {%- for host_jekyll in ['101', 'planet', 'news', 'news-test', 'search-test', 'search', 'security', 'universe', 'yast'] %}
         - host_jekyll       hdr(host)   -i {{ host_jekyll }}.opensuse.org
@@ -192,6 +194,7 @@ haproxy:
         {{ berghain_use_backend({
               'rate_req_300': '!src_limit_exclude !host_static_o_o',
               'rate_con_300': '!src_limit_exclude !host_static_o_o',
+              'hackweek':  '!path_rails',
               'mailman3': '!path_hyperkitty_api !path_hyperkitty_feed',
               'redmine': '!suffix_atom !suffix_json !suffix_xml',
         }) }}
@@ -230,6 +233,7 @@ haproxy:
         - etherpad        if host_etherpad
         - forums          if host_forums
         - gccstats        if host_gcc
+        - hackweek        if host_hackweek
         - ip              if host_ip
         - jekyll          if host_jekyll || host_www || host_www_test || host_get_o_o
         - kubic           if host_kubic
