@@ -93,6 +93,7 @@ haproxy:
         - host_contribute   hdr(host)   -i contribute.opensuse.org
         - host_counter      hdr_reg(host) -i count(er|down)\.opensuse\.org
         - host_doc          hdr(host)   -i doc.opensuse.org
+        - host_elections    hdr(host)   -i elections.opensuse.org
         - host_etherpad     hdr(host)   -i etherpad.opensuse.org
         - host_events       hdr(host)   -i events.opensuse.org
         - host_deadservice  hdr(host)   -i connect.opensuse.org
@@ -147,6 +148,7 @@ haproxy:
         {%- for host_static in ['fontinfo', 'html5test', 'lizards', 'mirrors', 'oom', 'people', 'shop', 'studioexpress'] %}
         - host_staticpages  hdr(host)   -i {{ host_static }}.opensuse.org
         {%- endfor %}
+        - host_tsp          hdr(host)   -i tsp.opensuse.org
         - host_www            hdr(host)   -i www.opensuse.org
         - host_www_test       hdr(host)   -i www-test.opensuse.org
 
@@ -203,6 +205,7 @@ haproxy:
               'hackweek':  '!path_rails',
               'mailman3': '!path_hyperkitty_api !path_hyperkitty_feed',
               'redmine': '!suffix_atom !suffix_json !suffix_xml',
+              'tsp': '',
         }) }}
 
         # special paths with common handling for all hosts
@@ -237,6 +240,7 @@ haproxy:
         - community2      if host_community2
         - dale            if host_events
         - deadservices    if host_deadservice
+        - elections       if host_elections
         - etherpad        if host_etherpad
         - forums          if host_forums
         - gccstats        if host_gcc
@@ -270,6 +274,7 @@ haproxy:
         - staticpages     if host_community path_ebooks
         - staticpages     if host_community path_meetings
         - staticpages     if host_staticpages || host_static_o_o
+        - tsp             if host_tsp
 
         # temporary
         - maintenance     if host_mirrorcache_us
