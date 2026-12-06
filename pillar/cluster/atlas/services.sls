@@ -26,6 +26,7 @@ haproxy:
         - difficult_country var(sess.country) -m str {{ country }}
         {%- endfor %}
 
+        - path_api               path        /api
         - path_doc_libzypp_head  path_beg    /projects/libzypp/HEAD/
         - path_dot_scm           path_beg    /.git/
         - path_dot_scm           path_beg    /.svn/
@@ -92,6 +93,7 @@ haproxy:
         - host_counter      hdr_reg(host) -i count(er|down)\.opensuse\.org
         - host_doc          hdr(host)   -i doc.opensuse.org
         - host_etherpad     hdr(host)   -i etherpad.opensuse.org
+        - host_events       hdr(host)   -i events.opensuse.org
         - host_deadservice  hdr(host)   -i connect.opensuse.org
         - host_deadservice  hdr(host)   -i debuginfod.opensuse.org
         - host_deadservice  hdr(host)   -i fate.opensuse.org
@@ -196,6 +198,7 @@ haproxy:
         {{ berghain_use_backend({
               'rate_req_300': '!src_limit_exclude !host_static_o_o',
               'rate_con_300': '!src_limit_exclude !host_static_o_o',
+              'events': '!path_api !suffix_xml',
               'hackweek':  '!path_rails',
               'mailman3': '!path_hyperkitty_api !path_hyperkitty_feed',
               'redmine': '!suffix_atom !suffix_json !suffix_xml',
@@ -231,6 +234,7 @@ haproxy:
         - conncheck       if host_conncheck
         - community       if host_doc
         - community2      if host_community2
+        - dale            if host_events
         - deadservices    if host_deadservice
         - etherpad        if host_etherpad
         - forums          if host_forums
