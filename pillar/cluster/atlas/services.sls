@@ -114,7 +114,13 @@ haproxy:
         - host_mainpage     hdr(host)   -i opensuse.org
         - host_manpages     hdr(host)   -i manpages.opensuse.org
         - host_matrix       hdr(host)   -i matrix.opensuse.org
-        - host_mediawiki    hdr(host)   en-test.opensuse.org
+        {%- for wiki in [
+              'cn', 'cs', 'de', 'el', 'en', 'en-test', 'es', 'files', 'fr', 'hu', 'it', 'ja', 'languages',
+              'nl', 'old-en', 'old-de', 'pl', 'pt', 'ru', 'sv', 'tr', 'zh', 'zh-tw',
+            ]
+        %}
+        - host_mediawiki    hdr(host)    {{ wiki }}.opensuse.org
+        {%- endfor %}
         - host_metrics      hdr(host)   -i metrics.opensuse.org
         - host_microos      hdr(host)   -i microos.opensuse.org
         - host_minio        hdr(host)   -i s3.opensuse-project.net
