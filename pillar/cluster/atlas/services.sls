@@ -38,8 +38,10 @@ haproxy:
         - path_hyperkitty_export path_reg    ^/archives/list/commit@lists.opensuse.org/export/commit@lists.opensuse.org-.+\.mbox\.gz$
         - path_hyperkitty_feed   path_end    /feed /feed/
         - path_legacy_auth          path     /ICSLogin/auth-up
+        - path_legacy_auth          path     /users/ichain_sign_in
         - path_legacy_auth_callback path     /outpost.goauthentik.io/callback
         - path_legacy_auth_logout   path     /cmd/ICSLogout/
+        - path_legacy_auth_logout   path     /users/ichain_sign_out
         - path_legacy_auth_signout  path     /forward-auth/opensuse/sign_out
         - path_legacy_auth_start    path     /forward-auth/opensuse/start
         - path_lnt_graph         path_end    /graph
