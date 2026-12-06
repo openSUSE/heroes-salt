@@ -85,6 +85,12 @@ haproxy:
           - status 404 if suffix_asp
           - status 404 if suffix_env
           - status 404 if suffix_php !host_beans !host_limesurvey !host_pmya
+        - del-header:
+          - X-USERNAME
+          - X-EMAIL
+          - X-FIRSTNAME
+          - X-LASTNAME
+          - X-SUSE-Auth -m beg
         - set-header:
           - X-Forwarded-Host %[req.hdr(Host)] if host_legacy_auth
           - X-Original-URL https://%[req.hdr(Host)]%[pathq] if host_legacy_auth
