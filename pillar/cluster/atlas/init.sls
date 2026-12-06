@@ -92,12 +92,18 @@ haproxy:
         - set-header:
           - X-USERNAME %[req.hdr(X-SUSE-Auth-CommunityUsername)] if host_legacy_auth { req.hdr(X-SUSE-Auth-CommunityUsername) -m found }
           - X-EMAIL %[req.hdr(X-SUSE-Auth-Email)] if host_legacy_auth { req.hdr(X-SUSE-Auth-Email) -m found }
+          - X-FIRSTNAME %[req.hdr(X-SUSE-Auth-FirstName)] if host_elections { req.hdr(X-SUSE-Auth-FirstName) -m found }
+          - X-LASTNAME  %[req.hdr(X-SUSE-Auth-LastName)]  if host_elections { req.hdr(X-SUSE-Auth-LastName)  -m found }
         - set-var-fmt(req.legacy_auth_return_url): >-
             "https://%[req.hdr(Host)]/"
             if host_legacy_auth path_legacy_auth
-        - set-var(req.legacy_auth_return_url): >-
-            req.hdr(Referer)
-            if host_legacy_auth path_legacy_auth referer_opensuse !referer_legacy_auth
+        - set-var(req.legacy_auth_return_url):
+            - >-
+              req.hdr(Referer)
+              if host_legacy_auth path_legacy_auth referer_opensuse !referer_legacy_auth !host_elections
+            - >-
+              str(/auth/after)
+              if host_elections path_legacy_auth referer_opensuse !referer_legacy_auth
         - set-var(txn.auth_response_set_cookie): var(req.auth_response_header.set_cookie) if { var(req.auth_response_header.set_cookie) -m found }
         - redirect:
           - code 307 location /forward-auth/opensuse/start?rd=%[var(req.legacy_auth_return_url),url_enc] if host_legacy_auth path_legacy_auth !{ var(txn.auth_response_successful) -m bool } { var(txn.auth_response_code) -m int 401 }
