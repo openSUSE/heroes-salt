@@ -62,7 +62,7 @@ haproxy:
           - accept unless host_redmine cookie_ipsilon_username_missing path_redmine_gantt_png
           - accept if WAIT_END
       httprequests:
-        - set-var(req.legacy_auth): bool(true) if host_events || host_hackweek || host_mediawiki #TODO: || host_elections || host_tsp
+        - set-var(req.legacy_auth): bool(true) if host_elections || host_events || host_hackweek || host_mediawiki || host_tsp
         - deny:
           - deny_status 429 if annoying_networks !host_conncheck
           # https://progress.opensuse.org/issues/181934
