@@ -11,7 +11,7 @@ production:
       - :email
       - :profile
       response_type: :code
-      uid_field: sub
+      uid_field: preferred_username
       client_options:
         identifier: "{{ pillar['profile']['paste']['openidc']['client_id'] }}"
         secret: "{{ pillar['profile']['paste']['openidc']['secret'] }}"
