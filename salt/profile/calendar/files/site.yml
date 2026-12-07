@@ -9,22 +9,19 @@ production:
     omniauth:
       openid_connect:
         name: :oidc
-        title: SUSE Community Accounts
+        title: SUSEID
         discovery: true
-        issuer: https://id.opensuse.org/openidc/
+        issuer: https://id.suse.com/application/o/calendar_o_o/
         scope:
         - :openid
         - :email
         - :profile
         response_type: :code
-        uid_field: preferred_username
+        uid_field: sub
         client_options:
-          port: 443
-          scheme: https
-          host: id.opensuse.org
           identifier: "{{ pillar['profile']['calendar']['openidc']['client_id'] }}"
           secret: "{{ pillar['profile']['calendar']['openidc']['secret'] }}"
           redirect_uri: https://calendar.opensuse.org/users/auth/oidc/callback
     sign_up:
-    - name: SUSE Community Accounts
+    - name: SUSEID
       link: https://idp-portal.suse.com/univention/self-service/#page=createaccount
