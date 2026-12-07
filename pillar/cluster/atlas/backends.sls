@@ -68,9 +68,14 @@ haproxy:
       {{ server('dale', '2a07:de40:b27e:1203::b16', 80) }}
     deadservices:
       mode: http
-      httprequests: set-log-level silent
-      extra:
-        - errorfile 410 {{ errorfiles }}deprecated.html.http
+      httprequests:
+        - set-log-level silent
+        - >-
+          return status 410
+          content-type text/html
+          hdr Connection close
+          hdr X-Via {{ grains.host }}
+          file {{ errorfiles }}deprecated.html
     elections:
       {{ options() }}
       {{ server('elections2', '2a07:de40:b27e:1203::b41') }}
