@@ -1360,7 +1360,7 @@ saml2_config:
 #
 oidc_providers:
   - idp_id: "openSUSE"
-    idp_name: "openSUSE Login"
+    idp_name: "SUSEID"
     idp_icon: "mxc://opensuse.org/KSTlFzuiXjVlynwiyCLYDPxy"
 
     # enable OpenID Connect. Defaults to false.
@@ -1373,11 +1373,11 @@ oidc_providers:
 
     # the OIDC issuer. Used to validate tokens and discover the providers endpoints. Required.
     #
-    issuer: "https://id.opensuse.org/openidc/"
+    issuer: "https://id.suse.com/application/o/chat_o_o/"
 
     # oauth2 client id to use. Required.
     #
-    client_id: "S-matrix.opensuse.org"
+    client_id: "chat_o_o"
 
     # oauth2 client secret to use. Required.
     #
@@ -1416,6 +1416,7 @@ oidc_providers:
 
     user_profile_method: "userinfo_endpoint"
 
+    backchannel_logout_enabled: true
 
     # An external module can be provided here as a custom solution to mapping
     # attributes returned from a OIDC provider onto a matrix user.
@@ -1439,7 +1440,7 @@ oidc_providers:
         # name of the claim containing a unique identifier for the user.
         # Defaults to `sub`, which OpenID Connect compliant providers should provide.
         #
-        subject_claim: "sub"
+        subject_claim: "preferred_username"
 {% raw %}
         # Jinja2 template for the localpart of the MXID
         #
