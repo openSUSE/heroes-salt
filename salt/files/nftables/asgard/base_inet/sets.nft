@@ -1070,7 +1070,6 @@ set acl6_internet_suseid {
     type ipv6_addr
     flags interval
     elements = {
-        # for OIDC discovery:
         $host6_calendar,
         $host6_kudos-prod,
         $host6_mailman3,
