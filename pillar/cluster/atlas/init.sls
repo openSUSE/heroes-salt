@@ -84,7 +84,7 @@ haproxy:
         - return:
           - status 404 if suffix_asp
           - status 404 if suffix_env
-          - status 404 if suffix_php !host_beans !host_limesurvey !host_pmya
+          - status 404 if suffix_php !host_beans !host_limesurvey !host_mediawiki !host_pmya
         - del-header:
           - X-USERNAME
           - X-EMAIL
