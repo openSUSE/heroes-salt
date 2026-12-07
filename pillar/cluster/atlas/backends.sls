@@ -70,7 +70,7 @@ haproxy:
       mode: http
       httprequests: set-log-level silent
       extra:
-        - errorfile 503 {{ errorfiles }}deprecated.html.http
+        - errorfile 410 {{ errorfiles }}deprecated.html.http
     elections:
       {{ options() }}
       {{ server('elections2', '2a07:de40:b27e:1203::b41') }}
