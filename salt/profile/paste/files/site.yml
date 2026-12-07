@@ -6,6 +6,7 @@ production:
       name: :openid_connect
       discovery: true
       issuer: https://id.suse.com/application/o/paste_o_o/
+      pkce: true
       scope:
       - :openid
       - :email

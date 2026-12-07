@@ -12,6 +12,7 @@ production:
         title: SUSEID
         discovery: true
         issuer: https://id.suse.com/application/o/calendar_o_o/
+        pkce: true
         scope:
         - :openid
         - :email
