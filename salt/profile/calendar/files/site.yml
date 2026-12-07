@@ -17,7 +17,7 @@ production:
         - :email
         - :profile
         response_type: :code
-        uid_field: sub
+        uid_field: preferred_username
         client_options:
           identifier: "{{ pillar['profile']['calendar']['openidc']['client_id'] }}"
           secret: "{{ pillar['profile']['calendar']['openidc']['secret'] }}"
