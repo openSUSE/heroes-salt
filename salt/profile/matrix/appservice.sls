@@ -6,7 +6,6 @@ appservice_pkgs:
     - pkgs:
       - git
       - nodejs22
-      - nodejs22-devel
       - nodejs-common
       - make
       - gcc
