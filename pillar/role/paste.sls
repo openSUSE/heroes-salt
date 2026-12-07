@@ -13,7 +13,7 @@ profile:
     database_host: postgresql.infra.opensuse.org
     # OIDC secret and s3 secrets are in pillar/secrets/role/paste.sls
     openidc:
-      client_id: paste.opensuse.org
+      client_id: paste_o_o
 
 nginx:
   servers:

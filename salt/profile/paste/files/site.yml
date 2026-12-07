@@ -5,17 +5,14 @@ production:
     openid_connect:
       name: :openid_connect
       discovery: true
-      issuer: https://id.opensuse.org/openidc/
+      issuer: https://id.suse.com/application/o/paste_o_o/
       scope:
       - :openid
       - :email
       - :profile
       response_type: :code
-      uid_field: preferred_username
+      uid_field: sub
       client_options:
-        port: 443
-        scheme: https
-        host: id.opensuse.org
         identifier: "{{ pillar['profile']['paste']['openidc']['client_id'] }}"
         secret: "{{ pillar['profile']['paste']['openidc']['secret'] }}"
         redirect_uri: https://paste.opensuse.org/auth/openid_connect/callback

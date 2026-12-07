@@ -13,7 +13,7 @@ profile:
     database_host: postgresql.infra.opensuse.org
     # OIDC secret is in pillar/secrets/role/calendar.sls
     openidc:
-      client_id: calendar.opensuse.org
+      client_id: calendar_o_o
 
 nginx:
   servers:
