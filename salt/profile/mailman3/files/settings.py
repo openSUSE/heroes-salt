@@ -129,6 +129,7 @@ SOCIALACCOUNT_PROVIDERS = {
                 }
             }
         ]
+    }
 }
 
 # Database
