@@ -14,10 +14,18 @@ mailman_web_settings_file:
     - watch_in:
       - service: mailman_web_service
 
-mailman_web_disable_signup:
+mailman_web_custom_code:
   file.managed:
-    - name: /srv/www/webapps/mailman/web/django_fedora_nosignup.py
-    - source: salt://profile/mailman3/files/django_fedora_nosignup.py
+    - names:
+        - /srv/www/webapps/mailman/web/oidc_adapter.py:
+            - source: salt://profile/mailman3/files/oidc_adapter.py
+        - /srv/www/webapps/mailman/web/urls_local.py:
+            - source: salt://profile/mailman3/files/urls_local.py
+    - mode: '0644'
+    - user: root
+    - group: root
+    - watch_in:
+      - service: mailman_web_service
 
 mailman_hyperkitty_conf:
   file.managed:
