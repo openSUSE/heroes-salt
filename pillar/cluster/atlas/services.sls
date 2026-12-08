@@ -314,8 +314,7 @@ haproxy:
         - code 301 prefix   https://languages.opensuse.org                   if host_redirect_wiki_gone
         - code 301 location https://www.uyuni-project.org/pages/contact.html if host_lists_uyuni_project
 
-        # TODO: set real registration url
-        - code 307 location https://id.opensuse.org/migration/               if host_legacy_auth path_legacy_auth_register
+        - code 308 location https://id.suse.com/if/flow/registration/        if host_legacy_auth path_legacy_auth_register
 
     # services routed from login proxies
     http-login:
