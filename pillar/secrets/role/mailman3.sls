@@ -240,7 +240,67 @@ profile:
         y9KbXj7mg5qZ7kUh9MEGkCjtTGCHr/WsgM6LIWAhT8U9k5kuNCAW
         =EOGS
         -----END PGP MESSAGE-----
+    oidc_secret: |
+        -----BEGIN PGP MESSAGE-----
 
+        hQQOA7A9CHm0S6RyEA/5AXDWbjmHLnsFQDBU0CEcXCYP8+XfqEhf+qEanf3X4RhF
+        ApfaB0pogfpch2/FM5ivxn6x89NN1EAg8YdNjGiFBIsPyQra4AgiN7LDIHYnRUQa
+        RvrwJAWmLOYQCM/ztBSEphd+y1w7kusEzBsoTSRsyYK8msirX2KJmFAsVipL9WCL
+        RRVj5GxP1jZt6x9vEWYCd+sdUL16rrTiQEs+76APLEziQDu8deLMcWOlA3JxM4j6
+        HmrWuyHlEXz/bn5rtO2RF7XqUXbW0dweBOtqGOb5ZC/Ctz/NNZi5kC18/kM2eBUl
+        Fo/WU0Rkhu1mGAjiCyLfekWowRzjrLIQ+jljq/loVIFd/YiFrBJP/7s8Cht0R3MC
+        EgGKcwuqe1ezf30Tm+rdCvFoTtuR5lQ3zwbXRENmwoRXsOPByvWkXqYqcGJcdEDh
+        EPYGHcttm/CFQ6xyzT399X4rF/dUcU4gFWCngYZBnPEBF2oedGG6P+rR1o589gsT
+        SNmHD6AWNsK/K/IMMpE2PAXT8BUTFYyCZimcGC2hi70ImMkkHLWuX9eJzHtPu6c/
+        Lf8z2mDmuupxF5FG7CH3+Vc0dAi8FKdvD811NucjWqgQwG/w7gJXLKtcLYDpclnT
+        QCAoOqlIV8NmuuwVZqfO6cfwIKAuvwssEN9Rs1TGJEEZ9W3cUtEqJbP9EQYFVGMP
+        /RJjm/XV4jkdLte/ZIYI5ocDqjsybypalmCGbbuYu0Xc8u0ruaQHF0D7BT+I5p1S
+        VUwBY4edSxs82dfCF+O8kJJOg+ulsvw/b+b7IZfrwbIi3c6l8z7JCGkJW8gRVmIW
+        63RDNpHyWMUvlJ2TBbUnW+Vc4P1FySxa9CTubfusRaE2IpTwKqsu1jC+8s6+jpkk
+        qGEdfaUk1oGf9XL3MJwtGaQV2hEO5UE5+W7KDrOfX+y6LhS8gl6MJtP6HB8mnlRy
+        tWxFpSSSx+cUW0/lN9iVu57+Sp+wTPkFrzCRBvMsjxow6XyJvjV5mIDDTZkfGFvs
+        ManCFdzD9xSTxFVkF3Dz6kkTn3RfTE2EvFEiX4paytiNHD+FGUiiYDxxwU6Y6PtQ
+        tBzqCss2nPLMVw3KkYX+cxz/LxYXrK1RhWZzyo2cB4twZR6VadRnRr+8XxXY+HTy
+        KYXwyEDmwKMaufojxaYX1/wbuMlcploXRsIkCp22IUYtmLC7U5psOSHY1VE0u0M2
+        +GGEPebQRiDDJdeNi5jvys5VkT0sr+qQF4prEiZQaHcdGUgCRc2OW6kAMTdC7O8t
+        m3j4TrKoIEQ08GZl1ylr2Jw6+uSHaDq2vFeSvRGIkS4/awlg6sgCnCRwAZYRj8i9
+        nHVPiCNMScId/Hf+uQ0k2AaUhBkrieYsKh/hEoo0fJNihQIMA8amgupjyC8cAQ/9
+        GuKeA6noDeYt53GYrYAtvS+hwTt+3XPXGWh2KG8P0YpPcu+cCzeiWiSv9xlBALZf
+        qVWrDK04w4XpjftlyzjGERtC96u/XhRdYBTpQ53XM97QQzT/JI9cRiZzYSRyjcAq
+        C8YcSPTYUF247jNk0YH3clLndxVSAzVnzTw0CD+/5OR+qm7GPWiqxv9BP0PIiYwF
+        5qtvevurT/CJzdcajzGPQsNtF7+xHf/inRFaZW3FdHUMq/yIsZn2/oNyW4y8C2/r
+        qpHg/cMTiPUm9pX7P+/qnZ2pr3Ozl8s9iqmA0AZ9W8gXlJEjGY/UgiusrUxtn446
+        8B4IUrrrluRKUj8bJ9iWmgyFmZbfpMCiWN2P1ZmEC+2BDGePIZbl05GMHRvRSzH4
+        Qm/gw88q1Cxio74DlO/Yxo7gpko7ZdEA2n5WtGu1To/UWB4K7xb+g5h1vNn2/iDk
+        gvSC2quQtViuaLMhmf8rNsrwPV/xhyAklOHajOKphFMDFvzl252q7VL3kx7WNd4H
+        JBwH4dG49q2hagybI0CQoVfjFOLJQC67se+fHpPOgolpBpaGEHiwd+SqFL2aasMS
+        PnM/jFON3vrGniT0vLURy+GoSvl7AqdnXfjn4oUbsLQZ+CXBJY2EnwboXcewWWfp
+        qK/wsgYvQi9ptpnbTwlprsBr+CaThB/HwZD9E3GH3RCFAgwDH7Wwz92pgXUBD/44
+        tw5XsB7Jx+VFeTBJnfBaRXv9UAdtlZJd56R8PHfB/om8f4ii0CzyJy7I1DkNPsE6
+        Y3hoLGLZ+dpEpbFe4b3GnEu8yRRGAhjcaR0KKhTiBxllVk4ayrnyrfzfi3zqxIEK
+        w/mPwCi0AfUlRCyjGZF3W6V4RgoY7JUFgk41apLJJOj4Pw84G6bGuEmMkjXEkX6l
+        i+JmS3xGyotTeHpIxUpWAyWyvHynW4uC1Zz96oFt1HxZWvfp6f/98tMhUoG+ZqEl
+        /qr8KCoR9VlIT9SzItI2nz4lJffna1dqy78fOMnECPZJAlQnNEHMsFWxroH1+7ic
+        z4h6/S4MfbF5rWY4JJ/qUQKzInaMHmXnWjxlw6GUlx2DRYuGuPBwpflQnADYzbbB
+        itmrovpZush7pVAL27Cg5MlWGirXxW4uNSNOLD5dZdKCaSZNmyQJbIL1zGPcF8iG
+        tssZWzgezyRTP7dZo+2MKFl1h5twuZBgnoqq6Rszouq0jDluKXFRefbdegfwbKnL
+        KDfUTQBI5dgwO0KMtodvULJLYP12j3UdUE1LZ0/QpgLIJ4iwvh0Z4sZKkKJqNWPr
+        uWI5YxqaL3kpPUKDdz+WKVT+mOQ7hKYAnHV+QIMagEYMXLJkcHHslNHhSxQOq/LM
+        JyCxTjZN1nM+HZMk8SAWJrPUTpJVw0HFS/kqDU4zxYReA8eelhf4OkBMEgEHQHP/
+        q5A97ev+GzBuKZDQNTKS4Go7fCQcmTgZrjEsuMoZMAmG1VzPEF5z8LfytNxh4moi
+        riLhGtOLuLdaiO7y1jfHDRviDJCV5NGJeWS5nGFNz4ReA/qm9EKiRrNgEgEHQGNs
+        pistchZbPEoil9j/8i7g9CttFMB1MHRhSD0Qcq8PMJ4EV50CRiaSkadiZDRz/+cK
+        Cs00Rs0JTJ9czhoJsSkp1ME5zuXl6sf7UD1FDL/sooReA8usZSeMqEDJEgEHQCjX
+        uC39CaX0LAJBI8qGoGbv206qq6Fi9mtSr4J1SqpDMOB+TEb8QHmhHpiSc1cMUnhU
+        tcqK2L3J6hfl6TLvXNyymmuduvXPKrWsGeigNcoXD4ReAycZ7H+Vt2cwEgEHQI/z
+        Sw2wVoHEwDq8ugcTS0mX5ff8joqlBpezGaKf5ZliMB6xE0A7heeDC6y55gCQNAe/
+        TwffkiJ/VRPOdpGNYDLg9vifsj4jexTx68aMqgBPytK5AeeYodE1wKn4VsWTLTiP
+        fqf+q83v+8aXs9/+caPkXZlp+JszbUvHCGPnJO5qhsbAMCDIXEnblhW8CHMDmVnk
+        0sQ5f883zU/w4C4PEQP1mAaVvu+KNuIsamFuCEgpcG61cG5lZ6EiIo//vC020maB
+        pHX7FlWn92ghJyg1c0gxowf1OtMKyHRO5b8fyjEFYA6YW0/qySz712wA0/rqJPhj
+        bE6553FX7Fy/HmyyEg+5WRtb+mqMyMGFhAo=
+        =yBdN
+        -----END PGP MESSAGE-----
 
 postgres:
   users:

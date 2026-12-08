@@ -68,6 +68,8 @@ nginx:
                   - return: 301 https://static.opensuse.org/favicon-24.png
               - location /static/:
                   - alias: /srv/www/webapps/mailman/web/static/
+              - location = /accounts/login/:
+                  - return: 308 /accounts/oidc/suseid/login/?next=$arg_next
               - location /:
                   - try_files: $uri @mailmanweb
               - location @mailmanweb:

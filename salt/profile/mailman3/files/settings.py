@@ -108,21 +108,27 @@ INSTALLED_APPS = [
     'allauth',
     'allauth.account',
     'allauth.socialaccount',
-    'allauth.socialaccount.providers.openid',
-    'allauth.socialaccount.providers.github',
-    'allauth.socialaccount.providers.gitlab',
-    'allauth.socialaccount.providers.stackexchange',
-    'allauth.socialaccount.providers.google',
+    'allauth.socialaccount.providers.openid_connect',
 ]
 
 SOCIALACCOUNT_PROVIDERS = {
-    'openid': {
-        'SERVERS': [
-            dict(id='opensuse',
-                 name='openSUSE',
-                 openid_url='https://www.opensuse.org/openid/'),
-            ]
-    }
+    'openid_connect': {
+        'EMAIL_AUTHENTICATION': True,
+        'OAUTH_PKCE_ENABLED': True,
+        'APPS': [
+            {
+                'provider_id': 'suseid',
+                'name': 'SUSEID',
+                'client_id': 'lists_o_o',
+                'secret': '{{ pillar['profile']['mailman3']['oidc_secret'] }}',
+                'settings': {
+                    'fetch_userinfo': True,
+                    'server_url': 'https://id.suse.com/application/o/lists_o_o',
+                    'token_auth_method': 'client_secret_post',
+                    'uid_field': 'preferred_username',
+                }
+            }
+        ]
 }
 
 # Database
@@ -193,9 +199,12 @@ EMAIL_HOST = 'localhost'
 EMAIL_PORT = 25
 
 # Disable local signup
-ACCOUNT_ADAPTER = "django_fedora_nosignup.NoLocalSignUpAdapter"
-SOCIALACCOUNT_ADAPTER = "django_fedora_nosignup.SignUpEnabledSocialAdapter"
+ACCOUNT_ADAPTER = 'oidc_adapter.OIDCLogoutAdapter'
+SOCIALACCOUNT_ADAPTER = 'django_mailman3.views.user_adapter.EnableSocialSignupAdapter'
 
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+SOCIALACCOUNT_EMAIL_VERIFICATION = 'none'
+SOCIALACCOUNT_LOGIN_ON_GET = True
 
 #
 # Gravatar
@@ -232,3 +241,5 @@ CACHES = {
 
 USE_L10N = False
 TIME_FORMAT = 'H:i'
+
+ROOT_URLCONF = 'urls_local'
