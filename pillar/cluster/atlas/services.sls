@@ -26,7 +26,10 @@ haproxy:
         - difficult_country var(sess.country) -m str {{ country }}
         {%- endfor %}
 
+        - odd_clients            req.hdr_cnt(Accept-Language) 0
+
         - path_api               path        /api
+        - path_apiphp            path        /api.php
         - path_doc_libzypp_head  path_beg    /projects/libzypp/HEAD/
         - path_dot_scm           path_beg    /.git/
         - path_dot_scm           path_beg    /.svn/
@@ -38,6 +41,7 @@ haproxy:
         - path_hyperkitty_api    path_beg    /archives/api/
         - path_hyperkitty_export path_reg    ^/archives/list/commit@lists.opensuse.org/export/commit@lists.opensuse.org-.+\.mbox\.gz$
         - path_hyperkitty_feed   path_end    /feed /feed/
+        - path_indexphp          path_beg    /index.php
         - path_legacy_auth          path     /ICSLogin/auth-up
         - path_legacy_auth          path     /users/ichain_sign_in
         - path_legacy_auth_callback path     /outpost.goauthentik.io/callback
@@ -196,6 +200,21 @@ haproxy:
         - param_matomo_module_loginoidc  urlp(module)  LoginOIDC
         - param_matomo_action_signin     urlp(action)  signin
 
+        - param_mw_feed          urlp(feed)                   atom
+        - param_mw_hide          urlp(hideanons)              -m found
+        - param_mw_hide          urlp(hidebots)               -m found
+        - param_mw_hide          urlp(hidecategorization)     -m found
+        - param_mw_hide          urlp(hideminor)              -m found
+        - param_mw_hide          urlp(hidemyself)             -m found
+        - param_mw_limit         urlp(limit)                  -m found
+
+        - param_mw_high_limit    urlp(limit)                  -m int eq 0
+        - param_mw_high_limit    urlp(limit)                  -m int gt 99
+        - param_mw_high_limit    urlp(limit)                  -m len 0
+
+        - param_mw_days_from     urlp(days)                   -m int gt 0
+        - param_mw_days_from     urlp(from)                   -m int gt 0
+
         - referer_opensuse         req.hdr(Referer) -m reg ^https://[^/]+\.opensuse\.org/
         - referer_legacy_auth      req.hdr(Referer) -m end /ICSLogin/auth-up
 
@@ -207,6 +226,7 @@ haproxy:
               'rate_con_300': '!src_limit_exclude !host_static_o_o',
               'events': '!path_api !suffix_xml',
               'hackweek':  '!path_rails',
+              'mediawiki': '!param_mw_feed !path_apiphp',
               'mailman3': '!path_hyperkitty_api !path_hyperkitty_feed',
               'redmine': '!suffix_atom !suffix_json !suffix_xml',
               'tsp': '',

@@ -60,6 +60,8 @@ haproxy:
           - accept unless host_redmine cookie_ipsilon_username_missing path_redmine_gantt
           - accept unless host_redmine cookie_ipsilon_username_missing path_redmine_gantt_pdf
           - accept unless host_redmine cookie_ipsilon_username_missing path_redmine_gantt_png
+          - accept unless host_mediawiki path_indexphp param_mw_days_from param_mw_hide !param_mw_limit
+          - accept unless host_mediawiki path_indexphp param_mw_days_from param_mw_hide param_mw_high_limit
           - accept if WAIT_END
       httprequests:
         - set-var(req.legacy_auth): bool(true) if host_elections || host_events || host_hackweek || host_mediawiki || host_tsp
@@ -73,6 +75,9 @@ haproxy:
           - deny_status 429 if { sc_http_req_rate(0) gt 60 } host_lnt path_lnt_graph
           - deny_status 429 if { sc_http_req_rate(0) gt 80 } host_lnt
           - deny_status 429 if { sc_http_req_rate(0) gt 140 } host_mailman3
+          - deny_status 429 if { sc_http_req_rate(0) gt 80 } path_indexphp
+          - deny_status 429 if { sc_http_req_rate(0) gt 120 } host_mediawiki
+          - deny_status 429 if { sc_http_req_rate(0) gt 300 }
           - deny_status 429 if { sc_http_req_rate(0) gt 80 } host_redmine cookie_ipsilon_username_missing path_redmine_git !berghain_valid
           - deny_status 429 if { sc_http_req_rate(0) gt 80 } host_redmine cookie_ipsilon_username_missing path_redmine_gantt_pdf !berghain_valid
           - deny_status 429 if { sc_http_req_rate(0) gt 140 } host_redmine !src_suse_office
@@ -85,6 +90,7 @@ haproxy:
           - status 404 if suffix_asp
           - status 404 if suffix_env
           - status 404 if suffix_php !host_beans !host_limesurvey !host_mediawiki !host_pmya
+          - status 406 if odd_clients host_mediawiki path_indexphp
         - del-header:
           - X-USERNAME
           - X-EMAIL
@@ -111,6 +117,9 @@ haproxy:
               str(/auth/after)
               if host_elections path_legacy_auth referer_opensuse !referer_legacy_auth
         - set-var(txn.auth_response_set_cookie): var(req.auth_response_header.set_cookie) if { var(req.auth_response_header.set_cookie) -m found }
+        - deny:
+          - deny_status 403 errorfile {{ errorfiles }}403.html.http if !{ var(txn.auth_response_successful) -m bool } { var(txn.auth_response_code) -m int 401 } path_indexphp param_mw_days_from param_mw_hide !param_mw_limit
+          - deny_status 403 errorfile {{ errorfiles }}403.html.http if !{ var(txn.auth_response_successful) -m bool } { var(txn.auth_response_code) -m int 401 } path_indexphp param_mw_days_from param_mw_hide param_mw_high_limit
         - redirect:
           - code 307 location /forward-auth/opensuse/start?rd=%[var(req.legacy_auth_return_url),url_enc] if host_legacy_auth path_legacy_auth !{ var(txn.auth_response_successful) -m bool } { var(txn.auth_response_code) -m int 401 }
           - code 307 location %[var(req.legacy_auth_return_url)] if host_legacy_auth path_legacy_auth { var(txn.auth_response_successful) -m bool }
