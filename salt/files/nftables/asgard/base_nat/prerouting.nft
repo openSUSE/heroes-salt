@@ -10,12 +10,6 @@
    # man (rpm2docserv output) rsync from pontifex (via obs-gateway)
    ip saddr @cloud4_obs-gateway ip daddr $net4_internet2 tcp dport 11874 dnat to $host4_atlas
 
-   ## Atlas "misc-services" VIP
-   # ping
-   ip daddr $net4_internet3 ip protocol icmp dnat to $host4_atlas_misc
-   # http(s) + SSH (for Git access to pagure/code.o.o)
-   ip daddr $net4_internet3 tcp dport { http, https, ssh } dnat to $host4_atlas_misc
-
    ## VPN
    # ping
    ip daddr $net4_internet4 ip protocol icmp dnat to $host4_odin

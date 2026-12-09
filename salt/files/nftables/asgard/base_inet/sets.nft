@@ -1024,7 +1024,6 @@ set acl6_internet_idoo {
         $host6_calendar,
         $host6_kudos-prod,
         $host6_mailman3,
-        $host6_pagure01,
         $host6_paste,
         $host6_progressoo,
     }
@@ -1053,7 +1052,6 @@ set acl6_internet_suseid {
         $host6_calendar,
         $host6_kudos-prod,
         $host6_mailman3,
-        $host6_pagure01,
         $host6_paste,
         $host6_progressoo,
     }
@@ -1072,7 +1070,6 @@ set acl6_internet_github_web {
     $host6_mailman3,        # access to openSUSE/lists-o-o.git
     $host6_narwal5,
     $host6_opi-proxy,       # software updates
-    $host6_pagure01,        # repository mirroring
     $host6_paste,           # software updates
     $host6_pinot,
     $host6_riesling,        # access to openSUSE/wiki.git

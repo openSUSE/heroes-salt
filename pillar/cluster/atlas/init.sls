@@ -25,10 +25,6 @@ include:
 {%- set bind_v4_vip = ['172.16.130.10'] %}
 {%- set bind_v4 = bind_v4_vip + ['172.16.130.11', '172.16.130.12'] %}
 
-{#- http-misc #}
-{%- set bind_v6_vip2 = ['2a07:de40:b27e:1204::13'] %}
-{%- set bind_v4_vip2 = ['172.16.130.13'] %}
-
 {#- mx-test #}
 {%- set bind_v6_vip3 = ['2a07:de40:b27e:1204::14'] %}
 {%- set bind_v4_vip3 = ['172.16.130.14'] %}
@@ -128,26 +124,6 @@ haproxy:
       sticktable: type ipv6 size 500k expire 1m store conn_rate(10s),http_req_rate(30s) peers atlas
       {{ filters() }}
 
-    http-misc:
-      bind:
-        {{ bind(bind_v6_vip2, 80, 'v6only ' ~ bindopts) }}
-        {{ bind(bind_v4_vip2, 80, bindopts) }}
-        {{ bind(bind_v6_vip2, 443, 'v6only ' ~ tls_bindopts) }}
-        {{ bind(bind_v4_vip2, 443, tls_bindopts) }}
-      options:
-        - http-server-close
-      httprequests:
-        {{ berghain_httprequests_vars() }}
-        {{ berghain_httprequests_spoe() }}
-        - track-sc0: src
-        - deny:
-          - deny_status 403 if annoying_useragents
-          - deny_status 429 if annoying_networks
-        - set-var(txn.host): hdr(Host)
-        - set-var(req.is_git_refs_service_pack): bool(true) if path_git_refs param_git_service_pack
-      sticktable: type ipv6 size 250k expire 1m store conn_rate(10s),http_req_rate(30s) peers atlas
-      {{ filters() }}
-
   listens:
     {{ metrics(bind_v6_standalone) }}
 
@@ -196,25 +172,6 @@ haproxy:
           port: 25
         {%- endfor %}
     {%- endfor %}
-
-    ssh-pagure01:
-      bind:
-        {{ bind(bind_v6_vip2, 22, 'v6only ' ~ bindopts) }}
-        {{ bind(bind_v4_vip2, 22, bindopts) }}
-      mode: tcp
-      options:
-        - tcplog
-        - tcp-check
-      tcpchecks:
-        - expect rstring SSH-2.0-OpenSSH_\d\.[\d\w]+
-        - send SSH-2.0-HAProxy-Check\n
-        - expect rstring openssh\.com
-      servers:
-        ssh_pagure01:
-          check: check inter 30s
-          extra: send-proxy-v2
-          host: 2a07:de40:b27e:1206::a
-          port: 2222
 
     # hack for lack of tls support in auth-request
     suseid-loopback:

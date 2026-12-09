@@ -14,23 +14,16 @@
   # ping to public machines / atlas*.i.o.o
   ip6 daddr $net6_os-public ip6 nexthdr icmpv6 icmpv6 type { echo-request, echo-reply } limit rate 2/second accept
   ip daddr @host4_atlas ip protocol icmp icmp type { echo-request, echo-reply } limit rate 3/second accept
-  ip daddr $host4_atlas_misc ip protocol icmp icmp type { echo-request, echo-reply } limit rate 1/second accept
   ip daddr { $host4_atlas_mx1, $host4_atlas_mx2 } ip protocol icmp icmp type { echo-request, echo-reply } limit rate 1/second accept
 
   # http(s) to atlas*.i.o.o
   ip6 daddr @host6_atlas tcp dport { http, https } accept
   ip daddr @host4_atlas tcp dport { http, https } accept
-  ip6 daddr $host6_atlas_misc tcp dport { http, https } accept
-  ip daddr $host4_atlas_misc tcp dport { http, https } accept
 
   # rsync to atlas*.i.o.o (for factory-dashboard)
   ip6 saddr 2a07:de40:b240:0:dc6f:dfb1:dc6f:dfb1/128 ip6 daddr $host6_atlas tcp dport 11873 log prefix "[Factory Dashboard Rsync] " accept
   # rsync to atlas*.i.o.o (for man)
   ip saddr @cloud4_obs-gateway ip daddr @host4_atlas tcp dport 11874 log prefix "[Man Rsync] " accept
-
-  # ssh to atlas*.i.o.o (SSH for Git to code.o.o)
-  ip6 daddr $host6_atlas_misc tcp dport ssh accept
-  ip daddr $host4_atlas_misc tcp dport ssh accept
 
   # ping to odin
   ip6 daddr $host6_odin ip6 nexthdr icmpv6 icmpv6 type { echo-request, echo-reply } limit rate 3/second accept

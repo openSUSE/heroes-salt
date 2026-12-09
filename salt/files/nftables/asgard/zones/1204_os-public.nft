@@ -16,7 +16,7 @@
   ip saddr @host4_prg-ns ip daddr != $nat64_v4 tcp dport 53 accept
 
   ### Proxied services:
-  # atlas -> {community{,2},dale,jekyll,limesurvey,man,matomo,minio,monitor,paste,pinot,riesling,tsp,ldap-proxy,discourse,gcc-stats,mailman3,pagure,opi-proxy,kubic,svn}
+  # atlas -> {community{,2},dale,jekyll,limesurvey,man,matomo,minio,monitor,paste,pinot,riesling,tsp,ldap-proxy,discourse,gcc-stats,mailman3,opi-proxy,kubic,svn}
   # TODO: replace addresses with variables
   ip6 saddr @host6_atlas ip6 daddr {
       2a07:de40:b27e:1203::128/128,
@@ -41,7 +41,6 @@
       $host6_obsreview,
       $host6_opi-proxy,
       $host6_osc-collab,
-      $host6_pagure01,
       $host6_rpmlint,
       $host6_svn,
   } tcp dport http accept
@@ -63,8 +62,6 @@
   ip6 saddr @host6_atlas ip6 daddr $host6_elections2 tcp dport http accept
   # atlas -> matrix (Synapse, Element; chat.o.o, matrix.o.o, dimension.o.o, webhook.o.o)
   ip6 saddr @host6_atlas ip6 daddr $host6_matrix tcp dport { http, 8008 } accept
-  # atlas -> pagure01 (for Git via SSH to code.o.o)
-  ip6 saddr @host6_atlas ip6 daddr $host6_pagure01 tcp dport 2222 accept
   # atlas -> monitor (monitor.o.o, grafana)
   ip6 saddr @host6_atlas ip6 daddr $host6_monitor tcp dport { http, 3000 } accept
   # atlas -> metrics (metrics.o.o)

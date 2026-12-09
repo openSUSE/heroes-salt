@@ -179,10 +179,6 @@ haproxy:
       {{ options('httpchk') }}
       {{ httpcheck('osc-collab.opensuse.org', 200, '/check.txt', 'options') }}
       {{ server('osc_collab2', '2a07:de40:b27e:1203::131') }}
-    pagure:
-      mode: http
-      {{ options() }}
-      {{ server('pagure', '2a07:de40:b27e:1206::a', extra_extra='inter 5000') }}
     paste:
       {{ options('httpchk') }}
       {{ httpcheck('paste.opensuse.org', 200, '/up') }}
@@ -249,7 +245,6 @@ haproxy:
       {{ server('ldap-proxy', 'id.opensuse.org', 443, extra_extra='ssl verify required ca-file /etc/ssl/ca-bundle.pem', sni=True) }}
       mode: http
     {%- for subdomain in [
-          'code',
           'lists',
         ]
     %}
