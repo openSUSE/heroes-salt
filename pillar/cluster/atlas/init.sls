@@ -37,10 +37,6 @@ include:
 {%- set bind_v6_mx = { 'atlas1': ['2a07:de40:b27e:1204::51'], 'atlas2': ['2a07:de40:b27e:1204::52'] } %}
 {%- set bind_v4_mx = { 'atlas1': ['172.16.130.51'], 'atlas2': ['172.16.130.52'] } %}
 
-{#- atlas-login, atlas-login1, atlas-login2 #}
-{%- set bind_v6_login_vip = ['2a07:de40:b27e:1204::7'] %}
-{%- set bind_v6_login = { 'atlas1': bind_v6_login_vip + ['2a07:de40:b27e:1204::8'], 'atlas2': bind_v6_login_vip + ['2a07:de40:b27e:1204::9'] } %}
-
 haproxy:
   frontends:
     http:
@@ -130,36 +126,6 @@ haproxy:
 
         {{ berghain_httprequests_spoe() }}
       sticktable: type ipv6 size 500k expire 1m store conn_rate(10s),http_req_rate(30s) peers atlas
-      {{ filters() }}
-
-    http-login:
-      bind:
-        {{ bind(bind_v6_login[host], 443, 'v6only tfo alpn h2,http/1.1 npn h2,http/1.1 ssl crt /etc/ssl/services/') }}
-      tcprequests:
-        - inspect-delay 5s
-        - content:
-          - accept unless !cookie_os_session path_indexphp param_mw_days_from param_mw_hide !param_mw_limit
-          - accept unless !cookie_os_session path_indexphp param_mw_days_from param_mw_hide param_mw_high_limit
-          - accept if WAIT_END
-      httprequests:
-        - set-var(req.is_src_login): bool(true) if src_login_pre
-        - set-src: req.hdr_ip(X-Forwarded-For,-1)
-        {{ berghain_httprequests_vars() }}
-        {{ berghain_httprequests_spoe() }}
-        - track-sc0: src
-        - deny:
-          - deny_status 403 if annoying_useragents
-          - deny_status 429 if annoying_networks
-          - deny_status 403 errorfile {{ errorfiles }}403.html.http if !cookie_os_session path_indexphp param_mw_days_from param_mw_hide !param_mw_limit
-          - deny_status 403 errorfile {{ errorfiles }}403.html.http if !cookie_os_session path_indexphp param_mw_days_from param_mw_hide param_mw_high_limit
-          - deny_status 429 if { sc_http_req_rate(0) gt 80 } path_indexphp
-          - deny_status 429 if { sc_http_req_rate(0) gt 120 } host_mediawiki
-          - deny_status 429 if { sc_http_req_rate(0) gt 300 }
-        - return:
-          - status 404 if suffix_asp
-          - status 404 if suffix_php !host_mediawiki
-          - status 406 if odd_clients host_mediawiki path_indexphp
-      sticktable: type ipv6 size 50k expire 1m store conn_rate(10s),http_req_rate(30s) peers atlas
       {{ filters() }}
 
     http-misc:

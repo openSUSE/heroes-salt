@@ -100,9 +100,6 @@ define host6_slimhat     = 2a07:de40:b27e:5001:4b26:fce8:5810:cf57/128 # via Ope
 define host6_status1     = 2a07:de40:b27e:64::c0a8:5703/128
 
 ### SUSE Hosts on Atreju
-define host6_daffy       = 2a07:de40:b280:0086:0000:0000:0000:0010/128
-define host6_daffy1      = 2a07:de40:b280:0086:0000:0000:0000:0011/128
-define host6_daffy2      = 2a07:de40:b280:0086:0000:0000:0000:0012/128
 define host6_kasydev01   = 2a07:de40:b281:006a:0010:0150:0136:0003/128
 define host6_ldap-proxy_int = 2a07:de40:b280:0087:0000:0000:0000:0001/128 # address configured on the ldap-proxy main interface
 define host6_ldap-proxy_ext = 2a07:de40:b250:0087:0000:0000:0000:0001/128 # SUSE side NAT6

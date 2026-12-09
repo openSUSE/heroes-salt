@@ -1,10 +1,4 @@
 ---
-atlas-login.infra.opensuse.org:
-  sans:
-    - atlas-login1.infra.opensuse.org
-    - atlas-login2.infra.opensuse.org
-  targets:
-    - macro: atlas
 atlas.opensuse.org:
   sans:
     - atlas1.opensuse.org
