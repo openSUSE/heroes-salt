@@ -43,6 +43,7 @@ deadservices.opensuse.org:
     - moodle.opensuse.org
     - pages.opensuse.org
     - releases.opensuse.org
+    - svn.opensuse.org
     - users.opensuse.org
   targets:
     - macro: atlas
@@ -294,11 +295,6 @@ status.opensuse.org:
   targets:
     - macro: status
 survey.opensuse.org:
-  targets:
-    - macro: atlas
-svn.opensuse.org:
-  sans:
-    - kernel.opensuse.org
   targets:
     - macro: atlas
 test.opensuse.org:
