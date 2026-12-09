@@ -18,9 +18,6 @@ chat.opensuse.org:
     - webhook.opensuse.org
   targets:
     - macro: atlas
-ci.opensuse.org:
-  targets:
-    - macro: atlas
 code-dev.opensuse.org:
   targets:
     - macro: atlas
@@ -36,6 +33,7 @@ deadservices.opensuse.org:
   sans:
     - code.opensuse.org
     - connect.opensuse.org
+    - ci.opensuse.org
     - ev.opensuse.org
     - fate.opensuse.org
     - features.opensuse.org
