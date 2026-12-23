@@ -228,7 +228,7 @@ haproxy:
               'hackweek':  '!path_rails',
               'mediawiki': '!param_mw_feed !path_apiphp',
               'mailman3': '!path_hyperkitty_api !path_hyperkitty_feed',
-              'redmine': '!suffix_atom !suffix_json !suffix_xml',
+              'redmine': '',
               'tsp': '',
         }) }}
 
