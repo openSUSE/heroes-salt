@@ -254,7 +254,6 @@ haproxy:
         - lists_robots_txt if host_mailman3 path_robots
         - monitor_grafana if host_monitor path_grafana
         - pinot           if host_doc path_relnotes
-        - www_openid_ldap if host_www path_openid
 
         # rules only depending on host_*
         - calendar        if host_calendar

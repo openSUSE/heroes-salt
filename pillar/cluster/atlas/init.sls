@@ -83,6 +83,7 @@ haproxy:
           - status 404 if suffix_env
           - status 404 if suffix_php !host_beans !host_limesurvey !host_mediawiki !host_pmya
           - status 406 if odd_clients host_mediawiki path_indexphp
+          - status 410 if host_www path_openid
         - del-header:
           - X-USERNAME
           - X-EMAIL
