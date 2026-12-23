@@ -560,16 +560,6 @@ set host6_falkor {
   }
 }
 
-set host6_daffy {
-    type ipv6_addr
-    flags interval
-    elements = {
-        $host6_daffy,
-        $host6_daffy1,
-        $host6_daffy2
-    }
-}
-
 set host6_kasydev {
     type ipv6_addr
     flags interval
@@ -654,16 +644,6 @@ set cloud6_openqa { # openqa.opensuse.org
   elements = {
       2a07:de40:b251:2:10:150:2:10/128
   }
-}
-
-set cloud6_login2 { # daffy - login-prg2.o.o, daffy1 - login-prg2-1.o.o, daffy2 - login-prg2-2.o.o
-    type ipv6_addr
-    flags interval
-    elements = {
-        2a07:de40:b250:86::10/128,
-        2a07:de40:b250:86::11/128,
-        2a07:de40:b250:86::12/128
-    }
 }
 
 set cloud6_idoo {
@@ -1044,7 +1024,6 @@ set acl6_internet_idoo {
         $host6_calendar,
         $host6_kudos-prod,
         $host6_mailman3,
-        $host6_pagure01,
         $host6_paste,
         $host6_progressoo,
     }
@@ -1073,7 +1052,6 @@ set acl6_internet_suseid {
         $host6_calendar,
         $host6_kudos-prod,
         $host6_mailman3,
-        $host6_pagure01,
         $host6_paste,
         $host6_progressoo,
     }
@@ -1092,7 +1070,6 @@ set acl6_internet_github_web {
     $host6_mailman3,        # access to openSUSE/lists-o-o.git
     $host6_narwal5,
     $host6_opi-proxy,       # software updates
-    $host6_pagure01,        # repository mirroring
     $host6_paste,           # software updates
     $host6_pinot,
     $host6_riesling,        # access to openSUSE/wiki.git
@@ -1213,17 +1190,6 @@ set host4_atlas_mx {
     elements = {
         $host4_atlas_mx1,
         $host4_atlas_mx2
-    }
-}
-
-# login{1,2} via Atlas
-set host6_atlas_login {
-    type ipv6_addr
-    flags interval
-    elements = {
-        2a07:de40:b27e:1204::7/128,  # atlas-login.i.o.o  (VIP)
-        2a07:de40:b27e:1204::8/128,  # atlas-login1.i.o.o (atlas1)
-        2a07:de40:b27e:1204::9/128   # atlas-login2.i.o.o (atlas2)
     }
 }
 

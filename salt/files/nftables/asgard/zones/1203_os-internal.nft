@@ -100,7 +100,7 @@ vim:filetype=nftables.jinja
   # BuddyCheck
   ip6 saddr @self6_internal ip6 daddr @self6_internal tcp dport 9100 accept
   # monitor -> all nginx nodes (Prometheus nginx metrics collection)
-  ip6 saddr $host6_monitor ip6 daddr { $host6_pagure01, $host6_ipx-narwal1, $host6_download, $host6_quiz } tcp dport 9113 accept
+  ip6 saddr $host6_monitor ip6 daddr { $host6_ipx-narwal1, $host6_download, $host6_quiz } tcp dport 9113 accept
   # monitor -> falkor* (Prometheus HA cluster metrics collection)
   ip6 saddr $host6_monitor ip6 daddr @host6_falkor tcp dport 9664 accept
   # monitor -> all bare metal (Prometheus smartctl metrics collection)
@@ -144,9 +144,6 @@ vim:filetype=nftables.jinja
   # mailman3 -> publicsuffix (HTTPS, populating /list/public_suffix_list.dat)
   oif os-p2p-pub ip6 saddr $host6_mailman3 ip6 daddr @cloud6_publicsuffix icmpv6 type { echo-request, echo-reply } accept
   oif os-p2p-pub ip6 saddr $host6_mailman3 ip6 daddr @cloud6_publicsuffix tcp dport https accept
-
-  # mickey -> atlas (SSH for GitLab -> Pagure Git repository mirror)
-  oif os-public ip6 saddr $host6_mickey ip6 daddr $host6_atlas_misc tcp dport ssh accept
 
   # http-01 acme challenge as an exception
   oif os-netbox ip6 saddr @host6_netbox ip6 daddr @host6_acme tcp dport http accept

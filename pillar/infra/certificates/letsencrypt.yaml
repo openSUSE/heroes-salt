@@ -1,10 +1,4 @@
 ---
-atlas-login.infra.opensuse.org:
-  sans:
-    - atlas-login1.infra.opensuse.org
-    - atlas-login2.infra.opensuse.org
-  targets:
-    - macro: atlas
 atlas.opensuse.org:
   sans:
     - atlas1.opensuse.org
@@ -24,15 +18,7 @@ chat.opensuse.org:
     - webhook.opensuse.org
   targets:
     - macro: atlas
-ci.opensuse.org:
-  targets:
-    - macro: atlas
-code.opensuse.org:
-  sans:
-    - code-dev.opensuse.org
-    - pages.opensuse.org
-    - ev.opensuse.org
-    - releases.opensuse.org
+code-dev.opensuse.org:
   targets:
     - macro: atlas
 community.opensuse.org:
@@ -45,13 +31,19 @@ counter.opensuse.org:
     - macro: atlas
 deadservices.opensuse.org:
   sans:
+    - code.opensuse.org
     - connect.opensuse.org
+    - ci.opensuse.org
+    - ev.opensuse.org
     - fate.opensuse.org
     - features.opensuse.org
+    - hellocf.opensuse.org
     - idea.opensuse.org
     - ideas.opensuse.org
-    - hellocf.opensuse.org
     - moodle.opensuse.org
+    - pages.opensuse.org
+    - releases.opensuse.org
+    - svn.opensuse.org
     - users.opensuse.org
   targets:
     - macro: atlas
@@ -303,11 +295,6 @@ status.opensuse.org:
   targets:
     - macro: status
 survey.opensuse.org:
-  targets:
-    - macro: atlas
-svn.opensuse.org:
-  sans:
-    - kernel.opensuse.org
   targets:
     - macro: atlas
 test.opensuse.org:

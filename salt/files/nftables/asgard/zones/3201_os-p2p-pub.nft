@@ -14,23 +14,16 @@
   # ping to public machines / atlas*.i.o.o
   ip6 daddr $net6_os-public ip6 nexthdr icmpv6 icmpv6 type { echo-request, echo-reply } limit rate 2/second accept
   ip daddr @host4_atlas ip protocol icmp icmp type { echo-request, echo-reply } limit rate 3/second accept
-  ip daddr $host4_atlas_misc ip protocol icmp icmp type { echo-request, echo-reply } limit rate 1/second accept
   ip daddr { $host4_atlas_mx1, $host4_atlas_mx2 } ip protocol icmp icmp type { echo-request, echo-reply } limit rate 1/second accept
 
   # http(s) to atlas*.i.o.o
   ip6 daddr @host6_atlas tcp dport { http, https } accept
   ip daddr @host4_atlas tcp dport { http, https } accept
-  ip6 daddr $host6_atlas_misc tcp dport { http, https } accept
-  ip daddr $host4_atlas_misc tcp dport { http, https } accept
 
   # rsync to atlas*.i.o.o (for factory-dashboard)
   ip6 saddr 2a07:de40:b240:0:dc6f:dfb1:dc6f:dfb1/128 ip6 daddr $host6_atlas tcp dport 11873 log prefix "[Factory Dashboard Rsync] " accept
   # rsync to atlas*.i.o.o (for man)
   ip saddr @cloud4_obs-gateway ip daddr @host4_atlas tcp dport 11874 log prefix "[Man Rsync] " accept
-
-  # ssh to atlas*.i.o.o (SSH for Git to code.o.o)
-  ip6 daddr $host6_atlas_misc tcp dport ssh accept
-  ip daddr $host4_atlas_misc tcp dport ssh accept
 
   # ping to odin
   ip6 daddr $host6_odin ip6 nexthdr icmpv6 icmpv6 type { echo-request, echo-reply } limit rate 3/second accept
@@ -52,14 +45,6 @@
   ## Mail/SMTP (mx{1,2} via atlas{1,2})
   ip6 daddr @host6_atlas_mx tcp dport smtp accept
   ip daddr @host4_atlas_mx tcp dport smtp accept
-
-  # daffy* -> hel* (ICMP/ping, DNS, NTP)
-  ip6 saddr @host6_daffy ip6 daddr @host6_hel ip6 nexthdr icmpv6 icmpv6 type { echo-request, echo-reply } accept
-  ip6 saddr @host6_daffy ip6 daddr @host6_hel udp dport { domain, ntp } accept
-  ip6 saddr @host6_daffy ip6 daddr @host6_hel tcp dport domain accept
-  # daffy* -> atlas* (HTTPS access for reverse proxying - login proxy flow: daffy -> atlas -> backends)
-  ip6 saddr @host6_daffy ip6 daddr @host6_atlas_login ip6 nexthdr icmpv6 icmpv6 type { echo-request, echo-reply } accept
-  ip6 saddr @host6_daffy ip6 daddr @host6_atlas_login tcp dport https accept
 
   # kasydev* -> hel* (ICMP/ping, DNS, HTTPS) for Kanidm
   ip6 saddr @host6_kasydev ip6 daddr @host6_hel ip6 nexthdr icmpv6 icmpv6 type { echo-request, echo-reply } accept

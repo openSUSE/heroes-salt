@@ -53,7 +53,6 @@ profile:
           domain: {{ domain }}
         migrations:
           allowed_domains:
-            - code.opensuse.org
             - code.forgejo.org
             - github.com
             - api.github.com

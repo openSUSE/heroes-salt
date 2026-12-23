@@ -39,7 +39,7 @@ define net6_internet     = 2a07:de40:b27e::/42
 define net4_internet1    = 195.135.223.49
 # net4_internet2: public IP address for traffic from os-public to the internet
 define net4_internet2    = 195.135.223.50
-# net4_internet3: public IP address for miscellaneous open ports which shouldn't be visible on the proxy IP, for example Git SSH
+# net4_internet3: unused public IP address
 define net4_internet3    = 195.135.223.57
 # net4_internet4: public IP address for VPN access
 define net4_internet4    = 195.135.223.55
@@ -75,8 +75,6 @@ define host6_apollo      = 2a07:de40:b27e:1207::a/128
 # Floating hosts (VIPs)
 define host4_atlas       = 172.16.130.10
 define host6_atlas       = 2a07:de40:b27e:1204::10/128
-define host4_atlas_misc  = 172.16.130.13
-define host6_atlas_misc  = 2a07:de40:b27e:1204:0000:0000:0000:0013/128
 define host4_atlas_mx1   = 172.16.130.51
 define host6_atlas_mx1   = 2a07:de40:b27e:1204::51/128
 define host4_atlas_mx2   = 172.16.130.52
@@ -100,9 +98,6 @@ define host6_slimhat     = 2a07:de40:b27e:5001:4b26:fce8:5810:cf57/128 # via Ope
 define host6_status1     = 2a07:de40:b27e:64::c0a8:5703/128
 
 ### SUSE Hosts on Atreju
-define host6_daffy       = 2a07:de40:b280:0086:0000:0000:0000:0010/128
-define host6_daffy1      = 2a07:de40:b280:0086:0000:0000:0000:0011/128
-define host6_daffy2      = 2a07:de40:b280:0086:0000:0000:0000:0012/128
 define host6_kasydev01   = 2a07:de40:b281:006a:0010:0150:0136:0003/128
 define host6_ldap-proxy_int = 2a07:de40:b280:0087:0000:0000:0000:0001/128 # address configured on the ldap-proxy main interface
 define host6_ldap-proxy_ext = 2a07:de40:b250:0087:0000:0000:0000:0001/128 # SUSE side NAT6
